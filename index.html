@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0c">
+<title>Skateboard Trick Challenge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <section id="menu" class="screen active">
+    <h1 class="logo">SKATEBOARD<br>TRICK CHALLENGE</h1>
+    <p id="status" class="status off">PLEASE CONNECT YOUR XBOX CONTROLLER</p>
+    <div class="row">
+      <button id="start" class="btn" disabled>START GAME (Y)</button>
+      <button id="practice" class="btn" disabled>PRACTICE (B)</button>
+    </div>
+    <div class="row">
+      <button id="sound" class="btn ghost">SOUND: ON</button>
+      <button id="voice" class="btn ghost">VOICE: ON</button>
+    </div>
+    <ul class="how">
+      <li>20 lượt, mỗi lượt 3 giây. Máy sẽ đọc tên trick bằng giọng nói.</li>
+      <li>Nhấn một nút bất kỳ trên tay cầm để trình duyệt nhận diện.</li>
+      <li>Right Stick: gạt xuống trước, rồi làm hướng của trick.</li>
+      <li>180: Ollie bằng Right Stick + Left Stick sang trái / phải.</li>
+      <li>B = vào chế độ tập luyện: D-pad lên/xuống để chọn trick, B để vào, Y để về menu.</li>
+      <li>Tay cầm: Y = bắt đầu / tạm dừng / tiếp tục, X = thoát.</li>
+    </ul>
+  </section>
+
+  <section id="picker" class="screen">
+    <h2 class="logo">PRACTICE</h2>
+    <p class="note">D-pad lên/xuống để chọn, B để vào tập, Y để về menu.</p>
+    <div id="grid"></div>
+    <button id="pBack" class="btn ghost">MENU (Y)</button>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="top">
+      <button id="back" class="mini" hidden>MENU (Y)</button>
+      <span id="round">ROUND 01 / 20</span>
+    </div>
+    <h2 id="trickName">OLLIE</h2>
+    <p id="hint"></p>
+    <img id="trickImg" alt="Trick" width="240" height="240">
+    <div class="bar"><i id="bar"></i></div>
+    <div id="timer">3.0s</div>
+    <div class="row pads"><canvas id="padL" width="110" height="110"></canvas><canvas id="padR" width="110" height="110"></canvas></div>
+    <div id="score">SCORE: 00</div>
+    <div id="state">WAITING FOR INPUT</div>
+  </section>
+
+  <section id="result" class="screen">
+    <h2 class="logo">SKATE SESSION<br>COMPLETED</h2>
+    <div class="big" id="rTotal"></div>
+    <p id="rOk"></p><p id="rBad"></p><p id="rAcc"></p>
+    <button id="again" class="btn">PLAY AGAIN (Y)</button>
+    <button id="toMenu" class="btn ghost">MENU (X)</button>
+  </section>
+
+  <div id="overlay" hidden>
+    <div>
+      <h3 id="ovTitle">PAUSED</h3>
+      <small id="ovMsg"></small>
+      <div class="row">
+        <button id="resume" class="btn">RESUME (Y)</button>
+        <button id="quit" class="btn ghost">QUIT (X)</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/tricks.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/gamepad.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

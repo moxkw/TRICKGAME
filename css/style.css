@@ -1,0 +1,74 @@
+:root{--bg:#0c0c0c;--ink:#f4f4f0;--neon:#c6ff00;--dim:#8a8a84;--red:#ff3b30}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg) radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/6px 6px;color:var(--ink);font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;letter-spacing:.03em}
+#app{min-height:100%;display:grid;place-items:center;padding:16px}
+.screen{display:none;width:min(560px,100%);text-align:center;flex-direction:column;align-items:center;gap:14px}
+.screen.active{display:flex}
+.logo{font-size:clamp(2rem,8vw,3.6rem);line-height:.95;text-transform:uppercase;color:var(--neon);text-shadow:3px 3px 0 #000}
+.status{font-size:1.05rem;padding:8px 14px;border:2px solid var(--dim)}
+.status.on{border-color:var(--neon);color:var(--neon)}
+.status.off{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:1.3rem;padding:12px 28px;background:var(--neon);color:#000;border:3px solid var(--neon);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.how{list-style:none;font-family:system-ui,sans-serif;font-size:.9rem;color:#bbb;letter-spacing:0;text-align:left;display:grid;gap:6px;max-width:440px}
+.how li::before{content:"/ ";color:var(--neon)}
+.top{width:100%;display:flex;justify-content:space-between;color:var(--dim);font-size:1rem}
+.top #round{color:var(--ink)}
+#trickName{font-size:clamp(3rem,14vw,6rem);line-height:1;color:var(--ink);text-transform:uppercase}
+#trickImg{width:min(240px,60vw);height:auto;border:3px solid var(--ink);background:#151515}
+.bar{width:100%;height:16px;border:2px solid var(--ink);background:repeating-linear-gradient(-45deg,#222 0 10px,#111 10px 20px)}
+.bar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,var(--neon) 0 10px,#111 10px 20px)}
+#timer{font-size:2.4rem;color:var(--neon)}
+.pads canvas{width:90px;height:90px;border:2px solid #333;border-radius:50%}
+#score{font-size:1.4rem}
+#state{font-size:1.3rem;min-height:1.6em;color:var(--dim)}
+#state.success{color:var(--neon)}#state.failed{color:var(--red)}
+.big{font-size:3.4rem;color:var(--ink)}
+#result p{font-size:1.5rem}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;text-align:center;font-size:2rem;color:var(--red);z-index:9}
+#overlay[hidden]{display:none}
+#overlay small{display:block;margin-top:10px;font:1rem system-ui,sans-serif;color:#ccc}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Thêm: mobile dọc, nút nhỏ, chọn trick, tạm dừng ---- */
+html,body{overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#app{min-height:100vh;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.btn{min-height:48px;touch-action:manipulation}
+.top{align-items:center;gap:10px}
+.top #round{margin-left:auto}
+#overlay h3{font-size:2rem;font-weight:400;color:var(--ink);margin-bottom:6px}
+#overlay .row{margin-top:18px}
+#overlay[hidden]{display:none}
+@media (max-width:600px){
+  .screen{gap:10px}
+  .row{width:100%}
+  .row .btn{flex:1 1 140px}
+  #again,#toMenu{width:100%}
+  #trickName{font-size:clamp(2.4rem,13vw,4rem)}
+  #trickImg{width:min(240px,34vh);width:min(240px,34dvh)}
+  .pads{gap:20px}
+  .pads canvas{width:76px;height:76px}
+  #timer{font-size:2rem}
+  .how{font-size:.85rem}
+  .big{font-size:2.6rem}
+}
+@media (max-height:600px) and (max-width:600px){#trickImg{width:28dvh}.pads canvas{width:60px;height:60px}}
+
+#resume[hidden]{display:none}
+
+.mini{font:inherit;font-size:1rem;min-height:40px;padding:4px 14px;background:transparent;color:var(--ink);border:2px solid var(--ink);cursor:pointer;touch-action:manipulation}
+.mini[hidden]{display:none}
+#hint{display:none;font:.95rem system-ui,sans-serif;letter-spacing:0;color:#bbb}
+#game.practice #hint{display:block}
+#game.practice .bar,#game.practice #timer{display:none}
+.note{font:.95rem system-ui,sans-serif;letter-spacing:0;color:#bbb}
+#grid{display:grid;gap:8px;width:100%}
+.pick{font:inherit;font-size:1.25rem;min-height:56px;padding:8px 12px;background:#161616;color:var(--ink);border:2px solid #444;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;touch-action:manipulation}
+.pick small{font:.75rem system-ui,sans-serif;letter-spacing:0;color:#aaa;text-align:right}
+.pick.sel{border-color:var(--neon);color:var(--neon);background:#1d2200}
+@media (max-width:600px){#pBack{width:100%}.pick{font-size:1.1rem}}
